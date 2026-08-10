@@ -31,13 +31,14 @@
                     gap: 6px;
                     margin-top: 8px;
                     max-height: 600px;
+                    overflow-x: hidden;
                     overflow-y: auto;
                 ">
                 <div
                     v-for="image in emojiTable"
                     :key="image.id"
-                    :class="image.id === fileId ? 'x-image-selected' : ''"
-                    style="cursor: pointer; border: 1px solid transparent; border-radius: var(--radius-xl)"
+                    class="flex aspect-square min-w-0 cursor-pointer items-center justify-center rounded-xl border-2 border-transparent p-1 transition-[filter,transform] duration-150 ease-out hover:z-10 hover:scale-[1.03] hover:brightness-110"
+                    :class="image.id === fileId ? 'border-primary ring-1 ring-primary ring-inset' : ''"
                     @click="fileId = image.id">
                     <div
                         v-if="
@@ -45,9 +46,10 @@
                             image.versions.length > 0 &&
                             image.versions[image.versions.length - 1].file.url
                         "
-                        class="max-w-full max-h-full"
-                        style="padding: 8px">
-                        <Emoji :imageUrl="image.versions[image.versions.length - 1].file.url" :size="100"></Emoji>
+                        class="size-full min-w-0">
+                        <Emoji
+                            :imageUrl="image.versions[image.versions.length - 1].file.url"
+                            class="size-full"></Emoji>
                     </div>
                 </div>
             </div>
